@@ -1,28 +1,30 @@
 from pathlib import Path
 import sys
 
-story_files = sorted(Path(".").glob("story*.txt"))
+if __name__ == "__main__" :
 
-if not story_files:
-    print("ERROR: No story*.txt files found.")
-    sys.exit(1)
+    story_files = sorted(Path(".").glob("story*.txt"))
 
-errors = []
+    if not story_files:
+        print("ERROR: No story*.txt files found.")
+        sys.exit(1)
 
-for path in story_files:
-    try:
-        content = path.read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        errors.append(f"{path}: file is not valid UTF-8")
-        continue
+    errors = []
 
-    if not content.strip():
-        errors.append(f"{path}: story is empty")
+    for path in story_files:
+        try:
+            content = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            errors.append(f"{path}: file is not valid UTF-8")
+            continue
 
-if errors:
-    print("Story validation failed:")
-    for error in errors:
-        print(f" - {error}")
-    sys.exit(1)
+        if not content.strip():
+            errors.append(f"{path}: story is empty")
 
-print(f"Validated {len(story_files)} story file(s).")
+    if errors:
+        print("Story validation failed:")
+        for error in errors:
+            print(f" - {error}")
+        sys.exit(1)
+
+    print(f"Validated {len(story_files)} story file(s).")
